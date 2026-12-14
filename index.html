@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crie seu evento na Uticket - A plataforma com repasse mais rápido!</title>
+<meta name="description" content="Plataforma completa para publicar, gerenciar e vender ingressos. Repasse imediato das vendas. Não espere até o final do evento para receber!">
+<meta name="theme-color" content="#19AEFF">
+<meta property="og:title" content="Venda ingresso com repasse no mesmo dia! | Uticket">
+<meta property="og:description" content="Plataforma completa para publicar, gerenciar e vender ingressos. Repasse imediato das vendas.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Google Tag Manager: ID não informado. Colar o snippet do GTM aqui quando o cliente enviar. -->
+<style>
+  :root{
+    --brand:#19AEFF;
+    --sky-1:#1BA0F3;
+    --sky-2:#19AEFF;
+    --sky-3:#BFE8FF;
+    --brand-soft:#E3F5FF;
+    --brand-light:#19AEFF;
+    --navy:#2E2E55;
+    --ink:#121229;
+    --ink-2:#55566A;
+    --mute:#9A9AAB;
+    --line:#E6E8EF;
+    --card:#F3F5F8;
+    --bg:#FFFFFF;
+    --ok:#12B76A;
+    --wa:#1FAF57;
+    --r:22px;
+    --wrap:1180px;
+    --sans:'Source Sans 3',system-ui,sans-serif;
+    --mono:'Source Sans 3',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+  h2{font-size:clamp(32px,4.4vw,54px)}
+  p,h4,.t,.k,.bubble{text-wrap:pretty}
+  h3{font-size:20px;letter-spacing:-.02em;line-height:1.2}
+  .label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;color:var(--brand);line-height:1;
+    background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(227,245,255,.6));border:1px solid rgba(25,174,255,.16);
+    box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(25,174,255,.06),0 8px 22px -10px rgba(25,174,255,.45);
+    -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}
+  .center{text-align:center}
+  section{padding:120px 0 0}
+
+  /* Botões */
+  .btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 6px 6px 22px;min-height:50px;transition:transform .2s,background .2s;cursor:pointer;border:0;white-space:nowrap}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .btn .dot{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+  .btn .dot svg{width:18px;height:18px}
+  .btn-white{background:#fff;color:var(--ink)}
+  .btn-white:hover{background:var(--brand-soft)}
+  .btn-white .dot{background:var(--brand)}
+  .btn-brand{background:var(--brand);color:#fff}
+  .btn-brand:hover{background:#1BA0F3}
+  .btn-brand .dot{background:#fff;color:var(--brand)}
+  .btn-glass{background:rgba(255,255,255,.14);color:#fff;padding:6px 24px;backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+  .btn-glass:hover{background:rgba(255,255,255,.24)}
+
+  /* ====== HERO ====== */
+  .hero-shell{padding:10px}
+  @media (min-width:641px) and (min-height:640px){
+    .hero-shell{height:calc(100vh - 10px);height:calc(100svh - 10px);min-height:640px;max-height:1000px}
+    .sky.top{height:100%;display:flex;flex-direction:column}
+    .sky.top .hero{padding-top:clamp(8px,3vh,48px)}
+    .sky.top .hero h1{font-size:clamp(34px,min(6vw,7vh),78px)}
+    .sky.top .hero p{margin-top:clamp(12px,2.2vh,22px)}
+    .sky.top .hero-ctas{margin-top:clamp(18px,3.4vh,34px)}
+    .sky.top .float-row{margin-top:auto;padding:clamp(18px,3vh,60px) 0 clamp(28px,5vh,56px);height:auto}
+    .sky.top .float-row::after{content:"";display:block;height:196px}
+  }
+  @media (min-width:641px) and (max-height:820px){ .sky.top .float-row{padding-bottom:28px} }
+  .sky{position:relative;border-radius:28px;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(60% 40% at 15% 88%,rgba(255,255,255,.75),transparent 70%),
+      radial-gradient(45% 30% at 85% 92%,rgba(255,255,255,.7),transparent 70%),
+      radial-gradient(35% 22% at 50% 100%,rgba(255,255,255,.65),transparent 70%),
+      radial-gradient(30% 16% at 92% 55%,rgba(255,255,255,.28),transparent 70%),
+      radial-gradient(28% 14% at 6% 50%,rgba(255,255,255,.3),transparent 70%),
+      linear-gradient(180deg,var(--sky-1) 0%,var(--sky-1) 22%,var(--sky-2) 58%,var(--sky-3) 100%);}
+  .sky::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+  .nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:18px 22px}
+  .nav img{height:32px;width:auto}
+  .nav ul{list-style:none;display:flex;gap:36px;font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+  .nav ul a{opacity:.9}.nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+  .nav .btn{min-height:40px;padding:4px 20px;font-size:12px}
+
+  .hero{position:relative;z-index:2;text-align:center;padding:64px 24px 0}
+  .hero h1{font-size:clamp(40px,6vw,78px);font-weight:400;letter-spacing:-.045em;line-height:1.14;max-width:920px;margin:0 auto}
+  .hero h1 mark{display:inline-block;background:#fff;color:var(--brand);line-height:.92;padding:.02em .14em .16em;margin:0 .02em;border-radius:.18em;letter-spacing:-.04em;white-space:nowrap}
+  @media (max-width:640px){ .hero h1 mark{display:inline;white-space:normal;line-height:1.3;padding:.02em .14em .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone} }
+  .hero p{max-width:580px;margin:22px auto 0;font-size:17px;color:rgba(255,255,255,.92)}
+  .hero p strong{font-weight:600;color:#fff}
+  .seal{display:inline-flex;align-items:center;gap:10px;margin-bottom:clamp(10px,1.6vh,22px);padding:6px 16px 6px 6px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 24px rgba(46,46,85,.18);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}
+  .seal-ic{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--brand)}
+  .seal-ic svg{width:15px;height:15px}
+  .hero-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+
+  /* Cards flutuantes em arco */
+  .float-row{position:relative;z-index:2;display:block;height:calc(190px + 80px + 34px);box-sizing:border-box;perspective:1000px;perspective-origin:50% 30%;padding:80px 0 34px;margin:0 auto}
+  .fc{--k:0;--k2:0;position:absolute;left:50%;margin-left:-71px;flex:none;backface-visibility:hidden;width:142px;height:172px;display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:16px;padding:14px;box-shadow:0 20px 40px -16px rgba(46,46,85,.5);text-align:left;font-size:11.5px;line-height:1.35;
+    transform:translateY(calc(var(--k2) * 1.5px)) translateZ(-1300px) rotateY(calc(var(--k) * 7.1deg)) translateZ(1300px);animation:bob 6s ease-in-out infinite;animation-delay:calc(var(--k) * .7s)}
+  .fc h4{font-weight:500;font-size:13.5px;letter-spacing:-.01em;line-height:1.25}
+  .fc .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+  .fc .bottom{margin-top:auto}
+  .fc .big{font-size:26px;font-weight:500;letter-spacing:-.04em;line-height:1}
+  .fc .big.ok{color:var(--ok)}
+  .fc.dark{background:var(--navy);color:#fff}
+  .fc.blue{background:var(--brand);color:#fff}
+  .fc.blue .k{color:rgba(255,255,255,.8)}
+  .fc.soft{background:var(--brand-soft)}
+  .fc.soft .k{color:var(--navy)}
+  .fc.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(10px);color:var(--brand);border:1px solid rgba(255,255,255,.8)}
+  .fc.glass .k{color:var(--navy)}
+  .fc .ic{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center}
+  .fc .ic svg{width:16px;height:16px}
+  .fc .bar{height:6px;border-radius:4px;background:var(--line);margin-top:7px}
+  .fc .bar i{display:block;height:100%;border-radius:4px;background:var(--brand)}
+  .fc .code{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px dashed rgba(25,174,255,.4);border-radius:8px;padding:6px 8px;margin-top:6px;font-family:var(--mono);font-size:10px;color:var(--brand);background:#fff}
+  .fc .row{display:flex;align-items:center;gap:6px;margin-top:7px}
+  .fc .row b{width:15px;height:15px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+  .fc .row b svg{width:9px;height:9px}
+  .fc .bubble{background:#E7FBEF;border-radius:10px 10px 10px 2px;padding:8px 10px}
+  .fc .dots{display:flex;gap:5px}
+  .fc .dots i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.95)}
+  .fc .dots i.o{background:rgba(255,255,255,.3)}
+  .fc .qr{width:46px;height:46px;color:var(--ink)}
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+
+  /* Números */
+  .statement{font-size:clamp(30px,4.2vw,52px);max-width:980px;margin:22px auto 0}
+  .statement .g{color:var(--brand)}
+  .pill{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;border-radius:50%;vertical-align:-.12em;margin:0 .06em}
+  .pill svg{width:.55em;height:.55em}
+  .pill.pb{background:var(--brand);color:#fff}
+  .pill.pl{background:var(--brand-soft);color:var(--brand)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+  .stat{background:var(--card);border-radius:var(--r);padding:28px 26px 24px;display:flex;flex-direction:column;min-height:180px}
+  .stat:nth-child(2){background:var(--brand-soft)}
+  .stat:nth-child(4){background:var(--navy);color:#fff}
+  .stat .n{font-size:clamp(40px,4.6vw,60px);font-weight:400;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+  .stat .n small{font-size:.42em;letter-spacing:-.01em;margin-left:.15em;font-weight:500}
+  .stat .n .plus{color:var(--brand)}
+  .stat:nth-child(4) .n .plus{color:var(--brand-light)}
+  .stat .t{margin-top:auto;padding-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+  .stat:nth-child(4) .t{color:rgba(255,255,255,.72)}
+
+  /* Faixa de categorias em arco */
+  .cat-head{margin-top:96px}
+  #precos{padding-top:72px}
+  @media (max-width:640px){ #precos{padding-top:56px} }
+  .cat-head h3{font-size:clamp(24px,2.6vw,32px);font-weight:400;letter-spacing:-.035em}
+  .marquee{position:relative;overflow:hidden;height:170px;margin-top:30px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .marquee-track{position:absolute;inset:0}
+  .marquee span{position:absolute;left:50%;top:44px;will-change:transform;display:flex;align-items:center;gap:12px;color:var(--ink-2);font-weight:500;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+  .marquee span i{width:52px;height:52px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none;box-shadow:0 8px 18px -12px rgba(46,46,85,.35)}
+  .marquee img{width:34px;height:34px;mix-blend-mode:multiply}
+
+  /* Bento preços */
+  .bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(200px,auto);gap:16px;margin-top:64px}
+  .b{border-radius:var(--r);padding:26px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .b .k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+  .b h3{font-size:clamp(26px,2.6vw,36px);font-weight:400;letter-spacing:-.04em;margin-top:10px}
+  .b p{font-size:15px;color:var(--ink-2);margin-top:auto;padding-top:18px}
+  .b p strong{color:var(--ink);font-weight:600}
+  .b .price{font-size:clamp(56px,6vw,84px);font-weight:400;letter-spacing:-.06em;line-height:1;margin-top:22px}
+  .b .price + p{margin-top:auto;padding-top:20px;border-top:1px solid rgba(18,18,41,.08)}
+  .b .price{padding-bottom:22px}
+  .b .price small{font-size:.36em;letter-spacing:-.01em;vertical-align:.95em;margin-right:.1em;color:var(--ink-2)}
+  .b .price sup{font-size:.36em;vertical-align:.9em;color:var(--ink-2)}
+  .b .tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px;background:#fff;color:var(--ok)}
+  .b .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .b-gray{background:var(--card)}
+  .b-soft{background:var(--brand-soft)}
+  .b-soft .tag{color:var(--brand)}
+  .b-dark{background:var(--navy);color:#fff}
+  .b-dark .k,.b-dark p{color:rgba(255,255,255,.72)}
+  .b-sky{grid-row:span 2;color:#fff;min-height:440px;background:linear-gradient(180deg,var(--sky-1),var(--sky-2) 60%,var(--sky-3))}
+  .b-sky .tagl{position:relative;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .b-sky .big{position:relative;font-size:clamp(30px,3vw,42px);font-weight:400;letter-spacing:-.045em;line-height:1.08;margin-top:18px;max-width:340px}
+  .b-sky .inner{position:relative;margin-top:auto;background:#fff;color:var(--ink);border-radius:16px;padding:22px}
+  .b-sky .inner h3{margin-top:0}
+  .b-sky .inner p{color:var(--ink-2);padding-top:10px}
+  .b-sky .coin{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,.08) 60%);border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;color:#fff}
+  .b-sky .coin svg{width:80px;height:80px;opacity:.9}
+  .b-wide{grid-column:span 2}
+  .b-dark.row{flex-direction:row;align-items:center;justify-content:space-between;gap:24px}
+  .b-dark.row h3{margin:0;max-width:560px;font-size:clamp(22px,2.2vw,30px)}
+
+  /* Funcionalidades (escuro) */
+  .how-shell{padding:0 10px}
+  .how{position:relative;overflow:hidden;overflow:clip;background:var(--navy);color:#fff;border-radius:28px;padding:110px 0 72px;text-align:center;
+    background-image:radial-gradient(70% 60% at 50% -10%,rgba(255,255,255,.08),transparent 70%)}
+  .how .label{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  .how .statement{color:#fff}
+  .how .statement .g{color:var(--sky-2)}
+  .steps{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:64px auto 0;text-align:left}
+  .step{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:24px 24px 28px}
+  .step .ic{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:var(--sky-2);
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+  .step .ic svg{width:26px;height:26px}
+  .step:last-child .ic{background:var(--sky-2);color:#fff;border-color:rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+  .step h3{font-size:23px;font-weight:400;letter-spacing:-.035em;margin-top:34px;color:#fff}
+  .step p{font-size:15px;color:rgba(255,255,255,.78);margin-top:10px}
+  .how-cta{margin-top:48px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+
+  /* Blocos lado a lado */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .split.rev .copy{order:2}
+  .split .copy h2{font-size:clamp(32px,4vw,52px);font-weight:400;letter-spacing:-.045em;margin-top:22px}
+  .split .copy h2 .g{color:var(--brand)}
+  .split .copy p{font-size:17px;color:var(--ink-2);margin-top:22px;max-width:520px}
+  .split .copy .btn{margin-top:34px}
+  .media{display:flex;align-items:center;justify-content:center}
+  .media .shot img{width:100%}
+  .media .shot.cart{width:min(480px,100%)}
+  .media .shot.coupon{width:min(400px,86%)}
+
+  /* Grade de recursos */
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+  .feat{background:var(--card);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;min-height:210px;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s}
+  .feat:hover{transform:translateY(-4px);background:var(--brand-soft)}
+  .feat .ico{width:44px;height:44px;border-radius:13px;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center}
+  .feat .ico svg{width:21px;height:21px}
+  .feat h3{font-size:22px;font-weight:400;letter-spacing:-.035em;margin-top:40px}
+  .feat p{font-size:15px;color:var(--ink-2);margin-top:8px}
+
+  /* CTA final */
+  .final{padding:120px 10px 10px}
+  .final .sky{text-align:center;padding:110px 24px 120px}
+  .final h2{font-size:clamp(36px,5.4vw,68px);font-weight:400;letter-spacing:-.045em;max-width:860px;margin:20px auto 0}
+  .final h2 span{color:rgba(255,255,255,.75)}
+  .final p{max-width:540px;margin:20px auto 0;color:rgba(255,255,255,.92)}
+  .final .hero-ctas{margin-top:36px}
+  .final .label{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px -10px rgba(46,46,85,.5)}
+
+  footer{padding:36px 0 44px;font-size:14px;color:var(--ink-2)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .foot img{height:30px;width:auto}
+  .foot span{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+  .wa-float{position:fixed;right:22px;bottom:22px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px -6px rgba(0,0,0,.35);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.06)}
+  .wa-float svg{width:30px;height:30px}
+
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .js .reveal{opacity:1;transform:none;transition:none}
+    .fc{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  @media (max-width:1500px){ .fc.e4{display:none} }
+  @media (max-width:1180px){ .fc.e3{display:none} }
+  @media (max-width:960px){
+    section{padding-top:88px}
+    .nav ul{display:none}
+    .fc.e2{display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .bento{grid-template-columns:1fr 1fr}
+    .b-sky{grid-column:span 2;grid-row:auto}
+    .steps{grid-template-columns:1fr 1fr}
+    .how{padding:80px 0 52px}
+    .split{grid-template-columns:1fr;gap:40px}
+    .split.rev .copy{order:0}
+    .feats{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .nav{padding:18px 16px 0;justify-content:center}
+    .nav img{height:28px}
+    .nav .btn{display:none}
+    .hero{padding-top:40px}
+    .hero-ctas .btn{width:100%;justify-content:space-between}
+    .hero .btn-glass{justify-content:center}
+    .float-row{display:flex;height:auto;gap:10px;justify-content:flex-start;overflow-x:auto;padding:40px calc(50% - 80px) 30px;scroll-snap-type:x mandatory;perspective:none;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+    .float-row::-webkit-scrollbar{display:none}
+    .fc{position:static;margin:0;transform:none;scroll-snap-align:center;scroll-snap-stop:always;width:160px;height:190px;animation:none;will-change:transform,opacity}
+    .fc.e2,.fc.e3,.fc.e4{display:flex}
+    .stats{gap:10px}
+    .stat{min-height:150px;padding:22px 18px 18px}
+    .marquee{height:120px;margin-top:22px}
+    .marquee span{top:36px}
+    .marquee span{font-size:15px;gap:9px}
+    .marquee span i{width:42px;height:42px;border-radius:13px}
+    .marquee img{width:28px;height:28px}
+    .bento,.steps,.feats{grid-template-columns:1fr}
+    .b-sky,.b-wide{grid-column:auto}
+    .b-dark.row{flex-direction:column;align-items:flex-start}
+    .b-dark.row .btn{width:100%;justify-content:space-between}
+    .how{padding:64px 0 40px;border-radius:24px}
+    .steps{margin-top:44px;gap:12px}
+    .step{display:grid;grid-template-columns:52px 1fr;column-gap:16px;padding:18px}
+    .step .ic{width:52px;height:52px;border-radius:16px;grid-row:span 2}
+    .step h3{font-size:21px;margin-top:2px}
+    .step p{margin-top:4px;font-size:14.5px}
+    .how-cta .btn,.split .copy .btn{width:100%;justify-content:space-between}
+    .feat{min-height:0}
+    .final .sky{padding:72px 20px 80px}
+    .wa-float{width:54px;height:54px;right:14px;bottom:14px}
+  }
+
+  /* ===== Identidade Uticket: fonte, cores e formato de ingresso ===== */
+  h1,h2,h3,.hero h1,.statement,.final h2,.split .copy h2,.b h3,.step h3,.feat h3,.cat-head h3{letter-spacing:-.02em}
+  .hero h1,.statement,.final h2,.split .copy h2{font-weight:600}
+  .hero h1{line-height:1.1}
+  .stat .n,.b .price{font-weight:600;letter-spacing:-.03em}
+  .b h3,.step h3,.feat h3,.cat-head h3{font-weight:600}
+  .label,.btn,.nav ul,.seal,.fc .k,.stat .t,.b .k,.b .tag,.b-sky .tagl,.foot span,.fc .code{text-transform:none;letter-spacing:0;font-weight:600}
+  .label,.seal{font-size:14.5px}
+  .label{color:var(--navy)}
+  .btn{font-size:16px}
+  .nav ul{font-size:16px}
+  .nav .btn{font-size:15px}
+  .stat .t{font-size:15px}
+  .b .tag{font-size:14px;color:var(--navy)}
+  .b .tag::before{background:var(--ok)}
+  .b-soft .tag::before{background:var(--brand)}
+  .b-sky .tagl,.foot span{font-size:14px}
+
+  /* Destaque do título como ingresso: recortes laterais + picote */
+  .hero h1 mark{padding:.02em .36em .12em;border-radius:.14em;
+    background:linear-gradient(rgba(25,174,255,.45) 50%,transparent 0) left .2em top 0/2px .16em repeat-y,linear-gradient(rgba(25,174,255,.45) 50%,transparent 0) right .2em top 0/2px .16em repeat-y,#fff;
+    -webkit-mask:radial-gradient(circle .15em at 0 50%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle .15em at 100% 50%,#0000 96%,#000) right/51% 100% no-repeat;
+    mask:radial-gradient(circle .15em at 0 50%,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle .15em at 100% 50%,#0000 96%,#000) right/51% 100% no-repeat}
+  @media (max-width:640px){ .hero h1 mark{padding:.02em .34em .08em} }
+
+  /* Cards do topo como ingressos */
+  .fc{--bg:#fff;background:none!important;border:0!important;box-shadow:none;padding:0;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:drop-shadow(0 16px 16px rgba(46,46,85,.26))}
+  .fc.dark{--bg:var(--navy)} .fc.blue{--bg:var(--brand)} .fc.soft{--bg:var(--brand-soft)} .fc.glass{--bg:rgba(255,255,255,.85)}
+  .fc .tk{position:relative;flex:1;display:flex;flex-direction:column;padding:14px;border-radius:14px;background:var(--bg);
+    -webkit-mask:radial-gradient(circle 7px at 0 40px,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 40px,#0000 96%,#000) right/51% 100% no-repeat;
+    mask:radial-gradient(circle 7px at 0 40px,#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 40px,#0000 96%,#000) right/51% 100% no-repeat}
+  .fc .tk::before{content:"";position:absolute;left:13px;right:13px;top:40px;border-top:1.5px dashed currentColor;opacity:.22}
+  .fc .k{font-size:11.5px;margin-bottom:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* Card de destaque como ingresso: canhoto com o botão, picote e recortes */
+  .b-dark.ticket{--stub:300px;display:grid;grid-template-columns:1fr var(--stub);padding:30px 0 30px 34px;gap:0;
+    -webkit-mask:radial-gradient(circle 15px at calc(100% - var(--stub)) 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 15px at calc(100% - var(--stub)) 100%,#0000 96%,#000) bottom/100% 51% no-repeat;
+    mask:radial-gradient(circle 15px at calc(100% - var(--stub)) 0,#0000 96%,#000) top/100% 51% no-repeat,radial-gradient(circle 15px at calc(100% - var(--stub)) 100%,#0000 96%,#000) bottom/100% 51% no-repeat}
+  .b-dark.ticket h3{padding-right:28px}
+  .ticket .stub{align-self:stretch;margin:-30px 0;display:flex;align-items:center;justify-content:center;border-left:2px dashed rgba(255,255,255,.2)}
+  @media (max-width:640px){
+    .b-dark.ticket{--stub-h:100px;grid-template-columns:1fr;padding:28px 0 0;
+      -webkit-mask:radial-gradient(circle 13px at 0 calc(100% - var(--stub-h)),#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% calc(100% - var(--stub-h)),#0000 96%,#000) right/51% 100% no-repeat;
+      mask:radial-gradient(circle 13px at 0 calc(100% - var(--stub-h)),#0000 96%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% calc(100% - var(--stub-h)),#0000 96%,#000) right/51% 100% no-repeat}
+    .b-dark.ticket h3{padding:0 24px 28px}
+    .ticket .stub{margin:0;height:var(--stub-h);padding:0 24px;border-left:0;border-top:2px dashed rgba(255,255,255,.2)}
+  }
+  .label-logo{padding:8px 18px}
+  .label-logo img{height:18px;width:auto}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.43 9.44-9.43 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.3 11.3 0 0 0 12.04.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.65l6.04-1.58a11.3 11.3 0 0 0 5.42 1.38h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v2M14 11v2M14 16v2"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/></g></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3h-1"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></g></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1"/><circle cx="17" cy="20.5" r="1"/></g></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.3c1.8.8 3 2.9 3 5.7"/></g></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></g></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></g></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M15 3h4a2 2 0 0 1 2 2v4M9 21H5a2 2 0 0 1-2-2v-4"/></g></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-3"/></g></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h3l8 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M19 9a4 4 0 0 1 0 6M8 15l1 5h3l-1-4"/></g></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.5-1-1.6-1.6-3-1.6-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.5 0 1.3-1.3 2.2-3 2.2-1.5 0-2.6-.6-3.1-1.6M12 6v1.6M12 16.5V18"/></g></symbol>
+</svg>
+
+<!-- HERO -->
+<div class="hero-shell">
+  <div class="sky top">
+    <nav class="nav" aria-label="Principal">
+      <img src="assets/logo-branco.svg" alt="Uticket" width="738" height="197">
+      <ul>
+        <li><a href="#precos">Preços</a></li>
+        <li><a href="#funcionalidades">Funcionalidades</a></li>
+      </ul>
+      <a class="btn btn-white js-wa" href="#" data-cta="header">Falar com especialista</a>
+    </nav>
+
+    <header class="hero">
+      <span class="seal"><span class="seal-ic"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>Repasse imediato</span>
+      <h1>Venda ingresso com <mark>repasse no mesmo dia!</mark></h1>
+      <p>Plataforma completa para publicar, gerenciar e vender ingressos. <strong>Repasse imediato das vendas.</strong> Não espere até o final do evento para receber!</p>
+      <div class="hero-ctas">
+        <a class="btn btn-white js-wa" href="#" data-cta="hero">Criar evento agora <span class="dot"><svg aria-hidden="true"><use href="#i-wa"/></svg></span></a>
+      </div>
+    </header>
+
+    <div class="float-row" aria-hidden="true">
+      <div class="fc glass e4" style="--k:-4;--k2:16">
+        <div class="k">Checkout</div><h4>Pix e Carteira de Cartões</h4>
+        <div class="bottom ic"><svg><use href="#i-card"/></svg></div>
+      </div>
+      <div class="fc e3" style="--k:-3;--k2:9">
+        <div class="k">Vendas via WhatsApp</div>
+        <div class="bottom bubble">Cadastre vendedores para venderem pelo WhatsApp</div>
+      </div>
+      <div class="fc e2" style="--k:-2;--k2:4">
+        <div class="k">Virada de Lote</div><h4>Programe a virada automática</h4>
+        <div class="bottom">
+          <div class="bar"><i style="width:100%"></i></div>
+          <div class="bar"><i style="width:70%"></i></div>
+          <div class="bar"><i style="width:30%"></i></div>
+        </div>
+      </div>
+      <div class="fc" style="--k:-1;--k2:1">
+        <div class="k">Check-in pelo App</div><h4>QR Code</h4>
+        <div class="bottom"><svg class="qr"><use href="#i-qr"/></svg></div>
+      </div>
+      <div class="fc dark" style="--k:0;--k2:0">
+        <div class="k" style="color:#fff"><img src="assets/logo-branco.svg" alt="Uticket" width="738" height="197" style="height:15px;width:auto"></div>
+        <h4 style="font-size:15px">Abriu venda? <span style="color:var(--brand-light)">●</span> Dinheiro na conta no mesmo dia!</h4>
+      </div>
+      <div class="fc" style="--k:1;--k2:1">
+        <div class="k">Vendas recuperadas</div>
+        <div class="big ok">5.400,00</div>
+        <div class="bottom">
+          <div class="row"><b><svg><use href="#i-check"/></svg></b>108 ingressos</div>
+          <div class="row"><b><svg><use href="#i-check"/></svg></b>22% recuperação</div>
+        </div>
+      </div>
+      <div class="fc blue e2" style="--k:2;--k2:4">
+        <div class="k">Relatórios ao vivo</div><h4>Monitore em tempo real suas vendas</h4>
+        <div class="bottom dots"><i></i><i></i><i></i><i class="o"></i></div>
+      </div>
+      <div class="fc soft e3" style="--k:3;--k2:9">
+        <div class="k">Influenciadores</div><h4>Códigos exclusivos</h4>
+        <div class="bottom"><div class="code">INFLU10<span>●</span></div><div class="code">MARIA15<span>●</span></div></div>
+      </div>
+      <div class="fc glass e4" style="--k:4;--k2:16">
+        <div class="k">+1.000</div><h4>cidades atendidas</h4>
+        <div class="bottom ic"><svg><use href="#i-ticket"/></svg></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<main>
+
+  <!-- NÚMEROS -->
+  <section id="numeros" style="padding-top:110px">
+    <div class="wrap center">
+      <span class="label label-logo"><img src="assets/logo-azul.svg" alt="Uticket" width="738" height="197"></span>
+      <h2 class="statement">Um ingresso <span class="pill pb"><svg><use href="#i-ticket"/></svg></span> <span class="g">a&nbsp;cada 20&nbsp;segundos</span></h2>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat reveal"><div class="n"><span class="plus">+</span><span data-count="10">10</span><small>MILHÕES</small></div><span class="t">ingressos vendidos</span></div>
+        <div class="stat reveal"><div class="n"><span class="plus">+</span><span data-count="50">50</span><small>MIL</small></div><span class="t">eventos realizados</span></div>
+        <div class="stat reveal"><div class="n"><span class="plus">+</span><span data-count="1000">1.000</span></div><span class="t">cidades atendidas</span></div>
+        <div class="stat reveal"><div class="n"><span class="plus">+</span><span data-count="7">7</span><small>ANOS</small></div><span class="t">no mercado</span></div>
+      </div>
+    </div>
+
+    <div class="wrap center cat-head">
+      <h3>Para todos os tipos de eventos</h3>
+    </div>
+    <div class="marquee" aria-label="Tipos de eventos">
+      <div class="marquee-track">
+        <span><i><img src="assets/festas.webp" alt=""></i>Festas e Shows</span>
+        <span><i><img src="assets/religiosos.webp" alt=""></i>Religião e Espiritualidade</span>
+        <span><i><img src="assets/gastronomicos.webp" alt=""></i>Gastronômico</span>
+        <span><i><img src="assets/congresso.webp" alt=""></i>Congressos e Palestras</span>
+        <span><i><img src="assets/Theater.webp" alt=""></i>Teatros e Espetáculos</span>
+        <span><i><img src="assets/standup.webp" alt=""></i>Stand Up Comedy</span>
+        <span><i><img src="assets/cursos.webp" alt=""></i>Cursos</span>
+        <span><i><img src="assets/infantil.webp" alt=""></i>Infantil</span>
+        <span><i><img src="assets/sport.webp" alt=""></i>Esportivo</span>
+        <span><i><img src="assets/tech.webp" alt=""></i>Tech</span>
+        <span><i><img src="assets/passeios.webp" alt=""></i>Passeios</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREÇOS -->
+  <section id="precos">
+    <div class="wrap center">
+      <span class="label">Preços · Vendas online</span>
+      <h2 class="statement">Repasse imediato. <span class="g">Dinheiro na conta <span class="pill pl"><svg><use href="#i-money"/></svg></span> no mesmo dia!</span></h2>
+    </div>
+    <div class="wrap">
+      <div class="bento">
+        <div class="b b-sky reveal">
+          <span class="tagl">Repasse imediato</span>
+          <span class="coin" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span>
+          <div class="inner">
+            <h3>Repasse imediato</h3>
+            <p>Não fique com dinheiro preso para receber só depois do evento. Abriu venda? Dinheiro na conta no mesmo dia!</p>
+          </div>
+        </div>
+        <div class="b b-gray reveal">
+          <span class="tag">Eventos gratuitos</span>
+          <div class="price"><small>R$</small>0</div>
+          <p>Todos os recursos da Uticket <strong>sem nenhum custo</strong></p>
+        </div>
+        <div class="b b-soft reveal">
+          <span class="tag">Eventos pagos</span>
+          <div class="price">10<sup>%</sup></div>
+          <p>Taxa repassada ao comprador. <strong>Produtor recebe o valor integral no mesmo dia de venda!</strong></p>
+        </div>
+        <div class="b b-dark b-wide row ticket reveal">
+          <h3>Na plataforma a antecipação é gratuita e automática. Você recebe o <span style="color:var(--brand-light)">valor integral</span> do ingresso!</h3>
+          <div class="stub"><a class="btn btn-brand js-wa" href="#" data-cta="precos">Criar evento agora <span class="dot"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNCIONALIDADES -->
+  <section id="funcionalidades">
+    <div class="how-shell">
+      <div class="how">
+       <div class="wrap">
+        <span class="label">Funcionalidades</span>
+        <h2 class="statement">Plataforma completa para <span class="g">publicar, gerenciar e vender ingressos.</span></h2>
+        <ol class="steps">
+          <li class="step reveal"><span class="ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><div><h3>Criação de Eventos</h3><p>Crie e edite eventos e ingressos em segundos</p></div></li>
+          <li class="step reveal"><span class="ic"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><div><h3>Virada de Lote</h3><p>Programe a virada de lote automática</p></div></li>
+          <li class="step reveal"><span class="ic"><svg aria-hidden="true"><use href="#i-qr"/></svg></span><div><h3>Check-in pelo App</h3><p>Realize check-in por QR Code pelo app</p></div></li>
+          <li class="step reveal"><span class="ic"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><div><h3>Relatórios ao vivo</h3><p>Monitore em tempo real suas vendas</p></div></li>
+        </ol>
+        <div class="how-cta">
+          <a class="btn btn-white js-wa" href="#" data-cta="funcionalidades">Criar evento agora <span class="dot"><svg aria-hidden="true"><use href="#i-wa"/></svg></span></a>
+        </div>
+       </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECUPERAÇÃO DE CARRINHO -->
+  <section id="recuperacao">
+    <div class="wrap split">
+      <div class="copy reveal">
+        <span class="label">Recuperação de Carrinho</span>
+        <h2>Recuperação de Carrinho <span class="g">avançada</span></h2>
+        <p>Aumente em até 20% as vendas com a melhor plataforma de eventos para recuperação de carrinhos abandonados. Configure uma sequência de mensagens e acompanhe em tempo real envios, cliques, ingressos e valores recuperados.</p>
+        <a class="btn btn-brand js-wa" href="#" data-cta="recuperacao">Criar evento agora <span class="dot"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <div class="media reveal">
+        <div class="shot cart"><img src="assets/cart_recovery_landing.webp" alt="Painel de recuperação de carrinho da Uticket" width="1000" height="1240" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFLUENCIADORES -->
+  <section id="influenciadores">
+    <div class="wrap split rev">
+      <div class="copy reveal">
+        <span class="label">Influenciadores</span>
+        <h2>Monte uma <span class="g">rede de influenciadores</span></h2>
+        <p>A plataforma ideal para vender ingressos com influenciadores. Gere códigos exclusivos, distribua links personalizados e acompanhe em tempo real as vendas e a receita de cada influenciador.</p>
+        <a class="btn btn-brand js-wa" href="#" data-cta="influenciadores">Criar evento agora <span class="dot"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <div class="media reveal">
+        <div class="shot coupon"><img src="assets/coupon.webp" alt="Criação de cupom para influenciador na Uticket" width="410" height="586" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section id="recursos">
+    <div class="wrap">
+      <div class="feats">
+        <div class="feat reveal"><span class="ico"><svg><use href="#i-card"/></svg></span><h3>Pix e Carteira de Cartões</h3><p>Checkout rápido e prático com pix e carteira de cartões</p></div>
+        <div class="feat reveal"><span class="ico"><svg><use href="#i-wa"/></svg></span><h3>Vendas via WhatsApp</h3><p>Cadastre vendedores para venderem pelo WhatsApp</p></div>
+        <div class="feat reveal"><span class="ico"><svg><use href="#i-chart"/></svg></span><h3>Analytics, Ads e Pixel</h3><p>Ative o analytics e o pixel do Google e Meta</p></div>
+        <div class="feat reveal"><span class="ico"><svg><use href="#i-list"/></svg></span><h3>Lista de Convidados</h3><p>Crie múltiplas listas com check-in pelo app</p></div>
+        <div class="feat reveal"><span class="ico"><svg><use href="#i-share"/></svg></span><h3>Gestão Compartilhada</h3><p>Dê acesso da gestão a sócios, artistas e parceiros</p></div>
+        <div class="feat reveal"><span class="ico"><svg><use href="#i-headset"/></svg></span><h3>Gerente de Contas</h3><p>Atendimento com gerente de conta exclusivo</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final">
+    <div class="sky">
+      <span class="label label-logo"><img src="assets/logo-branco.svg" alt="Uticket" width="738" height="197"></span>
+      <h2>Venda ingresso com <span>repasse no mesmo dia!</span></h2>
+      <p>Não espere até o final do evento para receber!</p>
+      <div class="hero-ctas">
+        <a class="btn btn-white js-wa" href="#" data-cta="final">Criar evento agora <span class="dot"><svg aria-hidden="true"><use href="#i-wa"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/logo-azul.svg" alt="Uticket" width="738" height="197">
+    <span>© <span id="ano">2026</span> Uticket · A plataforma com repasse mais rápido</span>
+  </div>
+</footer>
+
+<a class="wa-float js-wa" href="#" data-cta="flutuante" aria-label="Falar no WhatsApp">
+  <svg aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<script>
+  // Cards do topo: conteúdo dentro de um "ingresso" recortado (a sombra fica no card de fora).
+  document.querySelectorAll('.fc').forEach(function (c) {
+    var tk = document.createElement('div'); tk.className = 'tk';
+    while (c.firstChild) tk.appendChild(c.firstChild);
+    c.appendChild(tk);
+  });
+
+  // Link único do WhatsApp. Alterar só aqui.
+  var WA_URL = 'https://wa.me/5527995191984?text=' + encodeURIComponent('Olá! Vim pelo site e quero criar meu evento na Uticket.');
+
+  document.querySelectorAll('.js-wa').forEach(function (a) {
+    a.href = WA_URL;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.addEventListener('click', function () {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'clique_whatsapp', cta_posicao: a.dataset.cta });
+    });
+  });
+
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // Evita palavra órfã: junta as duas últimas palavras de cada texto com espaço não separável.
+  document.querySelectorAll('h1,h2,h3,h4,p,.t,.bubble').forEach(function (el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+    while ((n = w.nextNode())) if (n.nodeValue.trim()) last = n;
+    if (!last) return;
+    var words = el.textContent.trim().split(/\s+/);
+    if (words.length < 3) return;
+    last.nodeValue = last.nodeValue.replace(/\s+(\S+\s*)$/, ' $1');
+  });
+
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window) {
+    // Revela tudo que já entrou na tela ou ficou acima dela (não depende de rolagem lenta).
+    var pending = Array.prototype.slice.call(document.querySelectorAll('.reveal')), rq = 0;
+    function reveal() {
+      rq = 0;
+      var lim = innerHeight * .92;
+      pending = pending.filter(function (el) {
+        if (el.getBoundingClientRect().top < lim) { el.classList.add('in'); return false; }
+        return true;
+      });
+      if (!pending.length) { removeEventListener('scroll', queueReveal); removeEventListener('resize', queueReveal); }
+    }
+    function queueReveal() { if (!rq) rq = requestAnimationFrame(reveal); }
+    addEventListener('scroll', queueReveal, { passive: true });
+    addEventListener('resize', queueReveal);
+    reveal();
+
+    // Contadores dos números
+    var fmt = new Intl.NumberFormat('pt-BR');
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        co.unobserve(e.target);
+        if (still) return;
+        var el = e.target, to = +el.dataset.count, t0 = 0;
+        function run(t) {
+          if (!t0) t0 = t;
+          var p = Math.min((t - t0) / 1400, 1), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          el.textContent = fmt.format(v);
+          if (p < 1) requestAnimationFrame(run);
+        }
+        requestAnimationFrame(run);
+      });
+    }, { threshold: .6 });
+    document.querySelectorAll('[data-count]').forEach(function (el) { co.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Faixa de categorias em arco (cilindro 3D)
+  (function () {
+    var track = document.querySelector('.marquee-track');
+    if (!track) return;
+    var R = 2000, GAP = 56, SPEED = 60, MAX = .5;
+    var base = Array.prototype.slice.call(track.children);
+    var items = [], L = 0, offset = 0, last = 0;
+
+    function build() {
+      var small = innerWidth <= 640;
+      GAP = small ? 30 : 56;
+      SPEED = small ? 45 : 60;
+      // Arco: raio maior que a tela deixa a curva suave; MAX esconde o que sai da tela.
+      R = small ? 650 : Math.max(1700, innerWidth * 1.7);
+      MAX = (innerWidth / 2 + 260) / R;
+      track.innerHTML = '';
+      base.forEach(function (el) { track.appendChild(el); });
+      var setW = base.reduce(function (t, el) { return t + el.offsetWidth + GAP; }, 0);
+      var copies = Math.max(1, Math.ceil((2 * R * MAX + 400) / setW));
+      for (var c = 1; c < copies; c++) base.forEach(function (el) { track.appendChild(el.cloneNode(true)); });
+      items = []; L = 0;
+      Array.prototype.forEach.call(track.children, function (el) {
+        var w = el.offsetWidth;
+        items.push({ el: el, at: L + w / 2 });
+        L += w + GAP;
+      });
+      place();
+    }
+    function place() {
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var u = ((it.at - offset) % L + L) % L - L / 2;
+        var a = u / R;
+        if (Math.abs(a) > MAX) { it.el.style.visibility = 'hidden'; continue; }
+        it.el.style.visibility = '';
+        it.el.style.transform = 'translate(-50%,-50%) translate(' + (R * Math.sin(a)) + 'px,' + (R * (1 - Math.cos(a))) + 'px) rotate(' + a + 'rad)';
+      }
+    }
+    function tick(t) {
+      if (last) offset += Math.min(t - last, 64) / 1000 * SPEED;
+      last = t;
+      place();
+      requestAnimationFrame(tick);
+    }
+    var imgs = Array.prototype.slice.call(track.querySelectorAll('img'));
+    Promise.all([document.fonts ? document.fonts.ready : null].concat(imgs.map(function (im) {
+      return im.complete ? null : new Promise(function (r) { im.onload = im.onerror = r; });
+    }))).then(function () {
+      build();
+      if (!still) requestAnimationFrame(tick);
+    });
+    var rt;
+    addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+  })();
+
+  // Cards do hero no celular: carrossel com efeito 3D ao deslizar
+  (function () {
+    var row = document.querySelector('.float-row');
+    if (!row) return;
+    var cards = Array.prototype.slice.call(row.querySelectorAll('.fc'));
+    var mq = matchMedia('(max-width:640px)');
+    var raf = 0, started = false;
+    function paint() {
+      raf = 0;
+      if (!mq.matches) { cards.forEach(function (c) { c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; }); return; }
+      var box = row.getBoundingClientRect(), mid = box.left + box.width / 2;
+      cards.forEach(function (c) {
+        var r = c.getBoundingClientRect();
+        var k = Math.max(-2, Math.min(2, (r.left + r.width / 2 - mid) / (r.width + 10)));
+        var a = Math.min(Math.abs(k), 1);
+        c.style.transform = 'perspective(700px) translateX(' + (-k * 14) + 'px) rotateY(' + (-k * 22) + 'deg) scale(' + (1 - a * .14) + ')';
+        c.style.opacity = String(1 - Math.min(Math.abs(k), 2) * .25);
+        c.style.zIndex = String(10 - Math.round(Math.abs(k) * 2));
+      });
+    }
+    function queue() { if (!raf) raf = requestAnimationFrame(paint); }
+    function start() {
+      if (mq.matches && !started) {
+        started = true;
+        var center = cards[Math.floor(cards.length / 2)];
+        row.scrollLeft = center.offsetLeft - (row.clientWidth - center.offsetWidth) / 2;
+      }
+      paint();
+    }
+    row.addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', start);
+    start();
+  })();
+</script>
+</body>
+</html>
